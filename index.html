@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALAK 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ff69b4 50%, #ff1493 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: white;
+            cursor: pointer;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(24px, 8vw, 48px);
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        button {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(16px, 5vw, 20px);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        #yes {
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ff1493);
+            background-size: 200% 200%;
+            color: white;
+            animation: buttonGlow 2s ease-in-out infinite;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255, 20, 147, 0.6);
+        }
+
+        #yes:active {
+            transform: scale(0.98);
+        }
+
+        #no {
+            background: linear-gradient(45deg, #ffffff, #ffb6c1, #ffffff);
+            background-size: 200% 200%;
+            color: #ff1493;
+            animation: buttonGlow 2s ease-in-out infinite reverse;
+        }
+
+        #no:hover {
+            box-shadow: 0 12px 35px rgba(255, 255, 255, 0.6);
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: clamp(18px, 6vw, 28px);
+            min-height: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            font-weight: 600;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInMessage 0.8s ease-out forwards;
+            line-height: 1.5;
+        }
+
+        /* Floating Hearts Animation */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: pink;
+            transform: rotate(45deg);
+            animation: float linear infinite;
+            opacity: 0.7;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: pink;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                text-shadow: 0 4px 25px rgba(255, 255, 255, 0.4), 0 0 30px rgba(255, 20, 147, 0.3);
+            }
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(255, 20, 147, 0.4);
+            }
+        }
+
+        /* Music indicator */
+        .music-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 24px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .music-indicator:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        .music-indicator.playing {
+            animation: pulse 0.6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 20, 147, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(255, 20, 147, 0);
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .buttons-wrapper {
+                gap: 15px;
+            }
+
+            button {
+                padding: 12px 30px;
+            }
+
+            h1 {
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hearts Container -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1>WASH KABTGHINI? 🧸</h1>
+
+        <div class="buttons-wrapper">
+            <button id="yes">AH 💖</button>
+            <button id="no">LA 😤</button>
+        </div>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <!-- Music Toggle -->
+    <div class="music-indicator" id="musicIndicator" title="Click to toggle music">🎵</div>
+
+    <!-- Audio -->
+    <audio id="music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b6c6c6a1.mp3?filename=romantic-love-ambient-11094.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Music setup
+        const music = document.getElementById('music');
+        const musicIndicator = document.getElementById('musicIndicator');
+        const messageDiv = document.getElementById('message');
+        const yesBtn = document.getElementById('yes');
+        const noBtn = document.getElementById('no');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        let musicPlaying = false;
+
+        // Start music on any interaction
+        document.addEventListener('click', () => {
+            if (!musicPlaying) {
+                music.play().catch(err => console.log('Audio play failed:', err));
+                musicPlaying = true;
+                musicIndicator.classList.add('playing');
+            }
+        });
+
+        // Toggle music with indicator
+        musicIndicator.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (musicPlaying) {
+                music.pause();
+                musicPlaying = false;
+                musicIndicator.classList.remove('playing');
+            } else {
+                music.play();
+                musicPlaying = true;
+                musicIndicator.classList.add('playing');
+            }
+        });
+
+        // YES Button - Show love message
+        yesBtn.addEventListener('click', () => {
+            messageDiv.style.animation = 'none';
+            setTimeout(() => {
+                messageDiv.textContent = 'TANA KANBGHIIIK AHBIBTII 💖';
+                messageDiv.style.animation = 'fadeInMessage 0.8s ease-out forwards';
+                createHeartExplosion();
+            }, 10);
+        });
+
+        // NO Button - Move away on hover and show message
+        noBtn.addEventListener('mouseover', () => {
+            const randomX = (Math.random() - 0.5) * 300;
+            const randomY = (Math.random() - 0.5) * 300;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        noBtn.addEventListener('click', () => {
+            messageDiv.style.animation = 'none';
+            setTimeout(() => {
+                messageDiv.textContent = 'MT2KDA ??? LALA EAWD FKR 😤💔';
+                messageDiv.style.animation = 'fadeInMessage 0.8s ease-out forwards';
+                noBtn.style.transform = 'translate(0, 0)';
+            }, 10);
+        });
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            
+            const duration = 4 + Math.random() * 4;
+            heart.style.animationDuration = duration + 's';
+            
+            // Random colors
+            const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffc0cb', '#ff20f0'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.background = color;
+            heart.style.setProperty('--color', color);
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        // Create continuous heart animation
+        setInterval(createHeart, 300);
+
+        // Heart explosion on YES
+        function createHeartExplosion() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+
+                    const angle = (i / 20) * Math.PI * 2;
+                    const velocity = 5 + Math.random() * 5;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+
+                    heart.style.setProperty('--vx', vx);
+                    heart.style.setProperty('--vy', vy);
+
+                    const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffc0cb', '#ff20f0'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.background = color;
+
+                    heartsContainer.appendChild(heart);
+
+                    const duration = 1.5;
+                    let startTime = Date.now();
+
+                    const animate = () => {
+                        const elapsed = (Date.now() - startTime) / 1000;
+                        if (elapsed < duration) {
+                            const x = vx * elapsed * 50;
+                            const y = vy * elapsed * 50 - (elapsed * elapsed * 100);
+                            heart.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(45deg)`;
+                            heart.style.opacity = 1 - (elapsed / duration);
+                            requestAnimationFrame(animate);
+                        } else {
+                            heart.remove();
+                        }
+                    };
+                    animate();
+                }, i * 30);
+            }
+        }
+
+        // Resume music if user has already clicked
+        window.addEventListener('load', () => {
+            // Music will auto-play on first click
+        });
+    </script>
+</body>
+
+</html>
